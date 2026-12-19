@@ -1,56 +1,22 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { keyboardPath, layouts, platformCodes, siteURL } from '@/content/keyboards';
+import { posts } from '@/content/posts';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://bhashaime.hirenkavad.com/';
-
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/docs`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/docs/bhasha-engine`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/docs/bhashainput`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/docs/bhashatextarea`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/docs/injector`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/docs/use-bhasha-ime`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/docs/use-direct-input-transliteration`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
+  const paths = [
+    '',
+    '/docs',
+    '/docs/bhasha-engine',
+    '/docs/bhashainput',
+    '/docs/bhashatextarea',
+    '/docs/injector',
+    '/docs/use-bhasha-ime',
+    '/docs/use-direct-input-transliteration',
+    '/keyboards',
+    ...platformCodes.flatMap(os => layouts.map(layout => keyboardPath(os, layout.code))),
+    '/blog',
+    ...posts.map(post => `/blog/${post.slug}`),
   ];
+
+  return paths.map(path => ({ url: new URL(path || '/', siteURL).href }));
 }

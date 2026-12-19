@@ -25,6 +25,12 @@ export default function Navigation() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-6">
+            <Link href="/keyboards" onClick={() => setIsOpen(false)} className="text-sm text-gray-600 hover:text-gray-900">
+              Keyboards
+            </Link>
+            <Link href="/blog" onClick={() => setIsOpen(false)} className="text-sm text-gray-600 hover:text-gray-900">
+              Guides
+            </Link>
             <Link
               href="/docs"
               className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
@@ -73,6 +79,12 @@ export default function Navigation() {
         {isOpen && (
           <div className="md:hidden py-4 border-t border-gray-200">
             <div className="flex flex-col space-y-3">
+              <Link href="/keyboards" onClick={() => setIsOpen(false)} className="text-sm text-gray-600 hover:text-gray-900">
+                Keyboards
+              </Link>
+              <Link href="/blog" onClick={() => setIsOpen(false)} className="text-sm text-gray-600 hover:text-gray-900">
+                Guides
+              </Link>
               <Link
                 href="/docs"
                 className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
