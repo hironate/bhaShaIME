@@ -107,7 +107,17 @@ The demos import the local `@bhashaime/core` workspace. Run `npm run dev:core` i
 
 ## Deployment
 
-Run `npm run build:website` from the repository root and `npm start -w website` to serve the production build. Configure deployment to install from the root lockfile and build the library before Next.js. The output is in `website/.next`.
+Set the deployment service's base directory to the repository root (`/`). Nixpacks reads the [root configuration](../nixpacks.toml), installs both npm workspaces from one lockfile, and builds the local library before building the website. Clear any install, build, or start command overrides in the deployment dashboard so Nixpacks can use the repository settings.
+
+To run the same steps locally:
+
+```sh
+npm ci --include=dev
+npm run build:website
+npm run start:website
+```
+
+The website uses the sibling `npm/` workspace as a file dependency. Publishing the library to the npm registry is independent of deploying the website.
 
 ## 📝 SEO Optimization
 

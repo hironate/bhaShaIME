@@ -1,0 +1,12 @@
+# Build the website from the repository root so npm can link both workspaces.
+[variables]
+NIXPACKS_NODE_VERSION = "22"
+
+[phases.install]
+cmds = ["npm ci --include=dev"]
+
+[phases.build]
+cmds = ["npm run build:website"]
+
+[start]
+cmd = "npm run start:website"

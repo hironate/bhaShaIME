@@ -26,7 +26,8 @@
     "pack:npm": "node -e \"require('fs').mkdirSync('dist',{recursive:true})\" && npm pack --workspace ./npm --pack-destination dist",
     "publish:npm": "node scripts/publish.mjs",
     "publish:dry-run": "node scripts/publish.mjs --dry-run",
-    "build:desktop": "bash scripts/desktop-build.sh"
+    "build:desktop": "bash scripts/desktop-build.sh",
+    "start:website": "npm start --workspace website -- --hostname 0.0.0.0"
   },
   "devDependencies": {
     "playwright": "1.55.0",
