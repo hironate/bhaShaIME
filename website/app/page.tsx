@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import {
   ArrowRight,
+  Download, Laptop, Monitor, Terminal,
   Code,
   Zap,
   Languages,
@@ -16,7 +17,7 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-16">
+      <section id="downloads" className="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-16">
         <div className="text-center max-w-4xl mx-auto">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-6">
             Free & Open Source{' '}
@@ -26,32 +27,39 @@ export default function Home() {
             Typing Software
           </h1>
           <p className="text-lg sm:text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-            A powerful, lightweight JS & React plugin for real-time Indian
-            language transliteration. Type in English and get beautiful scripts
-            in 23+ languages instantly.
+            Type in 23 Indian languages with a Roman keyboard. Choose a layout,
+            type offline, and use a configurable shortcut to switch back to English.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/docs"
-              className="btn-primary inline-flex items-center space-x-2"
-            >
-              <span>Get Started</span>
-              <ArrowRight size={16} />
-            </Link>
-            <Link href="/#demo" className="btn-secondary">
-              Try Live Demo
-            </Link>
-          </div>
         </div>
 
-        {/* Quick Install */}
-        <div className="mt-16 max-w-2xl mx-auto">
-          <div className="bg-gray-900 rounded-lg p-6 text-center">
-            <p className="text-gray-400 text-sm mb-3">Install via npm</p>
-            <code className="text-green-400 font-mono text-base">
-              npm install @bhashaime/core
-            </code>
-          </div>
+        <div className="mt-8 mx-auto max-w-6xl">
+        <div className="grid md:grid-cols-3 gap-5">
+          {[
+            {os:'macOS', Icon:Laptop, arch:'Apple silicon & Intel · macOS 12+', file:'Bhasha-macOS.dmg',
+              instructions:'Run Install Bhasha, then open Bhasha Pad. Choose English or an Indic layout from the Bhasha menu in the macOS menu bar.',
+              note:'The menu uses a Bhasha input source. If none is available, add Bhasha Indic in Keyboard settings. This preview is unnotarized.'},
+            {os:'Windows', Icon:Monitor, arch:'64-bit Intel & AMD · Portable', file:'Bhasha-Windows-x64.exe',
+              instructions:'Run the app and choose a language from the Bhasha taskbar icon. Open the composer or press Ctrl + Alt + B, then press Enter to insert your text.',
+              note:'Unsigned preview. F9 switches to English and back inside the composer.'},
+            {os:'Linux', Icon:Terminal, arch:'Debian & Ubuntu · amd64', file:'Bhasha-Linux-amd64.deb',
+              instructions:'Open the package with your software installer. Restart IBus, then add your preferred Bhasha layout in input settings.',
+              note:'Requires an IBus desktop session and glibc 2.31 or later.'},
+          ].map(({os, Icon, arch, file, instructions, note}) => (
+            <article key={os} className="flex flex-col rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+              <h3 className="flex items-center gap-3 text-xl font-semibold"><Icon className="text-blue-600" aria-hidden />{os}</h3>
+              <p className="mt-2 text-sm text-gray-500">{arch}</p>
+              <p className="my-5 text-gray-700 leading-relaxed">{instructions}</p>
+              <p className="mt-auto mb-4 text-sm text-gray-500">{note}</p>
+              <a href={`/downloads/${file}`} download className="btn-primary flex items-center justify-center gap-2">
+                <Download size={17} aria-hidden /> Download for {os} (.{file.split('.').pop()})
+              </a>
+            </article>
+          ))}
+        </div>
+        <div className="mt-5 flex flex-wrap justify-between gap-3 text-sm text-blue-700">
+          <a href="/downloads/SHA256SUMS" download>Download SHA-256 checksums</a>
+          <Link href="#demo">Try the typing demo →</Link>
+        </div>
         </div>
       </section>
 

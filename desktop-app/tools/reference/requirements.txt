@@ -1,0 +1,5 @@
+angr==9.2.213
+bitstring==4.3.1
+pycparser==3.0
+unicorn==2.1.4
+pefile==2024.8.26

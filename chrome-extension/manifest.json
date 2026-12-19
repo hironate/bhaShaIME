@@ -1,17 +1,24 @@
 {
   "manifest_version": 3,
   "name": "bhaShaIME - Indic Language Input",
-  "version": "1.0.0",
-  "description": "Type in Hindi, Gujarati, and other Indian languages using English keyboard",
-  "permissions": ["activeTab", "storage"],
-  "host_permissions": ["http://*/*", "https://*/*"],
+  "version": "1.1.0",
+  "description": "Type in 23 Indic languages and switch to English with a configurable keyboard shortcut.",
+  "permissions": [
+    "storage"
+  ],
   "background": {
     "service_worker": "background.js"
   },
   "content_scripts": [
     {
-      "matches": ["<all_urls>"],
-      "js": ["content.js"],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "ime-injector.js",
+        "content.js"
+      ],
       "run_at": "document_start",
       "all_frames": true
     }
@@ -32,10 +39,7 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "web_accessible_resources": [
-    {
-      "resources": ["injector.js", "ime-injector.js", "test.html"],
-      "matches": ["<all_urls>"]
-    }
-  ]
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
 }

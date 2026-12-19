@@ -1,72 +1,36 @@
 {
-  "name": "@bhashaime/core",
-  "version": "1.0.8",
-  "type": "module",
-  "description": "A React plugin for Indian language transliteration with support for Gujarati, Hindi, and more",
-  "main": "dist/index.js",
-  "module": "dist/index.esm.js",
-  "types": "dist/index.d.ts",
-  "files": [
-    "dist"
+  "name": "bhashaime-monorepo",
+  "private": true,
+  "workspaces": [
+    "npm",
+    "website"
   ],
   "scripts": {
-    "build": "rollup -c",
-    "build:injector": "rollup -c rollup.injector.config.js",
-    "dev": "rollup -c -w",
-    "test": "jest",
-    "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage",
-    "clean": "rm -rf dist",
-    "prepublishOnly": "npm run clean && npm run build && npm run build:injector",
-    "lint": "eslint src --ext .ts,.tsx",
-    "lint:fix": "eslint src --ext .ts,.tsx --fix",
-    "package": "zip -r bhasha-ime-extension.zip chrome-extension/* -x \"*.DS_Store\" \"*.git*\""
-  },
-  "keywords": [
-    "react",
-    "transliteration",
-    "gujarati",
-    "hindi",
-    "indian-languages",
-    "ime",
-    "input-method",
-    "bhasha",
-    "devanagari",
-    "gujarati-script"
-  ],
-  "author": "Hiren Kavad",
-  "license": "MIT",
-  "peerDependencies": {
-    "react": ">=16.8.0",
-    "react-dom": ">=16.8.0"
+    "dev": "npm run build:core && npm run dev -w website",
+    "dev:core": "npm run dev -w npm",
+    "build": "npm run build:website && npm run build:extension",
+    "build:core": "npm run build -w npm",
+    "build:injector": "npm run build:injector -w npm",
+    "build:website": "npm run build:core && npm run build -w website",
+    "build:extension": "npm run build:injector && node scripts/extension.mjs",
+    "build:mac": "bash desktop-app/mac/build.sh",
+    "package": "npm run build:extension",
+    "test": "npm run test:core && npm run test:desktop",
+    "test:core": "npm test -w npm -- --runInBand",
+    "test:desktop": "bash desktop-app/tests/run.sh",
+    "test:coverage": "npm run test:coverage -w npm -- --runInBand",
+    "test:watch": "npm run test:watch -w npm",
+    "lint": "npm run lint -w npm",
+    "typecheck": "tsc -p npm --noEmit",
+    "test:extension": "npm run build:extension && node scripts/test-extension.mjs",
+    "pack:npm": "node -e \"require('fs').mkdirSync('dist',{recursive:true})\" && npm pack --workspace ./npm --pack-destination dist",
+    "publish:npm": "node scripts/publish.mjs",
+    "publish:dry-run": "node scripts/publish.mjs --dry-run",
+    "build:desktop": "bash scripts/desktop-build.sh"
   },
   "devDependencies": {
-    "@rollup/plugin-commonjs": "^25.0.0",
-    "@rollup/plugin-node-resolve": "^15.3.1",
-    "@rollup/plugin-terser": "^0.4.4",
-    "@rollup/plugin-typescript": "^11.1.6",
-    "@types/jest": "^30.0.0",
-    "@types/react": "^18.0.0",
-    "@types/react-dom": "^18.0.0",
-    "@typescript-eslint/eslint-plugin": "^6.0.0",
-    "@typescript-eslint/parser": "^6.0.0",
-    "eslint": "^8.45.0",
-    "eslint-plugin-react": "^7.0.0",
-    "eslint-plugin-react-hooks": "^4.0.0",
-    "jest": "^29.0.0",
-    "rollup": "^3.29.5",
-    "rollup-plugin-dts": "^5.0.0",
-    "rollup-plugin-peer-deps-external": "^2.2.4",
-    "ts-jest": "^29.4.0",
-    "tslib": "^2.6.0",
-    "typescript": "^5.0.0"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/hironate/bhaShaIME.git"
-  },
-  "bugs": {
-    "url": "https://github.com/hironate/bhaShaIME/issues"
-  },
-  "homepage": "https://bhashaime.hirenkavad.com"
+    "playwright": "1.55.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
 }

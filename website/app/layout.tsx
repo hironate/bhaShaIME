@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://bhashaime.hirenkavad.com'),
-  title: 'BhaSha IME - Free & Open Source JS Plugin for Indian Language Typing',
+  title: 'BhaSha IME - Indian Language Typing for macOS, Windows and Linux',
   description:
     'Free and open-source JavaScript and React plugin to type in 23 Indian languages. BhaSha IME is a powerful tool for real-time transliteration, supporting languages like Gujarati, Hindi, and more.',
   keywords: [
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
   manifest: '/images/site.webmanifest',
   openGraph: {
     title:
-      'BhaSha IME - Free & Open Source JS Plugin for Indian Language Typing',
+      'BhaSha IME - Indian Language Typing for macOS, Windows and Linux',
     description:
       'A powerful React plugin for real-time Indian language transliteration with support for Gujarati, Hindi, and more.',
     url: 'https://bhashaime.hirenkavad.com/',
@@ -89,7 +89,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title:
-      'BhaSha IME - Free & Open Source JS Plugin for Indian Language Typing',
+      'BhaSha IME - Indian Language Typing for macOS, Windows and Linux',
     description:
       'A powerful React plugin for real-time Indian language transliteration with support for Gujarati, Hindi, and more.',
   },

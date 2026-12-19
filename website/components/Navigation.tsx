@@ -53,8 +53,8 @@ export default function Navigation() {
               <ExternalLink size={16} />
               <span>npm</span>
             </Link>
-            <Link href="/docs" className="btn-primary">
-              Get Started
+            <Link href="/#downloads" onClick={() => setIsOpen(false)} className="btn-primary">
+              Downloads
             </Link>
           </div>
 
@@ -101,8 +101,8 @@ export default function Navigation() {
                 <ExternalLink size={16} />
                 <span>npm</span>
               </Link>
-              <Link href="/docs" className="btn-primary w-fit">
-                Get Started
+              <Link href="/#downloads" onClick={() => setIsOpen(false)} className="btn-primary w-fit">
+                Downloads
               </Link>
             </div>
           </div>

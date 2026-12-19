@@ -1,0 +1,26 @@
+<component><name>org.freedesktop.IBus.Bhasha</name><description>Bhasha phonetic typing</description><exec>/usr/local/lib/bhasha/engine.py</exec><version>0.2</version><engines>
+  <engine><name>bhasha-gu</name><longname>Bhasha Gujarati</longname><language>gu</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>gu</symbol></engine>
+  <engine><name>bhasha-hi</name><longname>Bhasha Hindi</longname><language>hi</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>hi</symbol></engine>
+  <engine><name>bhasha-assamese</name><longname>Bhasha Assamese</longname><language>as</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>as</symbol></engine>
+  <engine><name>bhasha-bengali</name><longname>Bhasha Bengali</longname><language>bn</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>bn</symbol></engine>
+  <engine><name>bhasha-bodo</name><longname>Bhasha Bodo</longname><language>brx</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>brx</symbol></engine>
+  <engine><name>bhasha-dogri</name><longname>Bhasha Dogri</longname><language>doi</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>doi</symbol></engine>
+  <engine><name>bhasha-kannada</name><longname>Bhasha Kannada</longname><language>kn</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>kn</symbol></engine>
+  <engine><name>bhasha-kashmiri</name><longname>Bhasha Kashmiri</longname><language>ks</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>ks</symbol></engine>
+  <engine><name>bhasha-konkani</name><longname>Bhasha Konkani</longname><language>kok</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>kok</symbol></engine>
+  <engine><name>bhasha-maithili</name><longname>Bhasha Maithili</longname><language>mai</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>mai</symbol></engine>
+  <engine><name>bhasha-malayalam</name><longname>Bhasha Malayalam</longname><language>ml</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>ml</symbol></engine>
+  <engine><name>bhasha-manipuri</name><longname>Bhasha Manipuri</longname><language>mni</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>mni</symbol></engine>
+  <engine><name>bhasha-marathi</name><longname>Bhasha Marathi</longname><language>mr</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>mr</symbol></engine>
+  <engine><name>bhasha-marathi-modi</name><longname>Bhasha Marathi Modi</longname><language>mr</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>mr</symbol></engine>
+  <engine><name>bhasha-meitei</name><longname>Bhasha Meitei</longname><language>mni</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>mni</symbol></engine>
+  <engine><name>bhasha-nepali</name><longname>Bhasha Nepali</longname><language>ne</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>ne</symbol></engine>
+  <engine><name>bhasha-odia</name><longname>Bhasha Odia</longname><language>or</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>or</symbol></engine>
+  <engine><name>bhasha-punjabi</name><longname>Bhasha Punjabi</longname><language>pa</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>pa</symbol></engine>
+  <engine><name>bhasha-sanskrit</name><longname>Bhasha Sanskrit</longname><language>sa</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>sa</symbol></engine>
+  <engine><name>bhasha-santali</name><longname>Bhasha Santali</longname><language>sat</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>sat</symbol></engine>
+  <engine><name>bhasha-sindhi</name><longname>Bhasha Sindhi</longname><language>sd</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>sd</symbol></engine>
+  <engine><name>bhasha-sora</name><longname>Bhasha Sora</longname><language>srb</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>srb</symbol></engine>
+  <engine><name>bhasha-tamil</name><longname>Bhasha Tamil</longname><language>ta</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>ta</symbol></engine>
+  <engine><name>bhasha-telugu</name><longname>Bhasha Telugu</longname><language>te</language><icon>/usr/share/icons/hicolor/48x48/apps/bhasha-ime.png</icon><layout>us</layout><symbol>te</symbol></engine>
+</engines></component>

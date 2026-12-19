@@ -7,8 +7,8 @@ This directory contains the official website for BhaSha IME, a React plugin for 
 1. **Install dependencies:**
 
    ```bash
-   cd website
-   npm install
+   # From the monorepo root
+   npm ci
    ```
 
 2. **Start development server:**
@@ -54,7 +54,7 @@ website/
 - **Language:** TypeScript
 - **Icons:** Lucide React
 - **Syntax Highlighting:** React Syntax Highlighter
-- **Demo Plugin:** @bhashaime/core (npm package)
+- **Demo Plugin:** @bhashaime/core (local workspace)
 
 ## 🎨 Design System
 
@@ -103,31 +103,11 @@ The website follows Linear's design principles:
 
 ### Live Demos
 
-All demos use the published npm package `@bhashaime/core` instead of local files. This ensures:
+The demos import the local `@bhashaime/core` workspace. Run `npm run dev:core` in a second terminal if you are changing the library alongside the site.
 
-- Real-world usage examples
-- Version consistency
-- Better user experience
+## Deployment
 
-## 🚀 Deployment
-
-### Build for Production
-
-```bash
-npm run build
-```
-
-### Start Production Server
-
-```bash
-npm start
-```
-
-### Deploy to Vercel (Recommended)
-
-1. Connect your GitHub repository to Vercel
-2. Vercel will automatically detect Next.js and deploy
-3. Set up custom domain if needed
+Run `npm run build:website` from the repository root and `npm start -w website` to serve the production build. Configure deployment to install from the root lockfile and build the library before Next.js. The output is in `website/.next`.
 
 ## 📝 SEO Optimization
 

@@ -1,44 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>bhaShaIME Language Selector</title>
-    <link rel="stylesheet" href="popup.css">
-</head>
-<body>
-    <div class="container">
-        <header>
-            <img src="logo.png" alt="bhaShaIME Logo" class="logo">
-            <h1>bhaShaIME</h1>
-            <p>Select your input language</p>
-        </header>
-        
-        <div class="language-selector">
-            <div class="language-option" data-lang="english">
-                <span class="language-native">English</span>
-                <span class="status-indicator"></span>
-            </div>
-            
-            <div class="language-option" data-lang="hindi">
-                <span class="language-native">हिंदी</span>
-                <span class="status-indicator"></span>
-            </div>
-            
-            <div class="language-option" data-lang="gujarati">
-                <span class="language-native">ગુજરાતી</span>
-                <span class="status-indicator"></span>
-            </div>
-        </div>
-        
-        <div class="footer">
-            <a href="https://bhashaime.hirenkavad.com/" target="_blank" class="website-link">
-                <span class="website-icon">🌐</span>
-                <span>bhaShaIME</span>
-            </a>
-        </div>
-    </div>
-    
-    <script src="popup.js"></script>
-</body>
-</html> 
+<meta charset="utf-8">
+<title>Bhasha</title>
+<link rel="stylesheet" href="popup.css">
+<header><img src="icons/icon48.png" width="34" height="34" alt=""><strong>Bhasha</strong><span id="status"></span></header>
+<label for="language">Typing language</label>
+<select id="language"></select>
+<button id="toggle" type="button">Switch to English</button>
+<label for="shortcut">Switch language shortcut</label>
+<select id="shortcut">
+<option>F9</option><option>F6</option><option>F7</option><option>F8</option><option>F10</option><option>F11</option><option>F12</option>
+<option>Alt+Shift+B</option><option>Ctrl+Shift+Space</option><option>Off</option>
+</select>
+<p>Switch while typing in a text field. Your current text stays as typed.</p>
+<script src="languages.js"></script>
+<script src="popup.js"></script>
+</html>

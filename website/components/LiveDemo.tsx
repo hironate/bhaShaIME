@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useRef, forwardRef, useImperativeHandle } from 'react';
+import { useEffect, useState, useRef, forwardRef, useImperativeHandle } from 'react';
 import {
+  LANGUAGES, shortcuts, matchesShortcut, Shortcut, BhashaIMEInjector, BhaSha,
   BhaShaInput,
   BhaShaTextarea,
   useBhaShaIME,
@@ -12,11 +13,25 @@ import {
 } from '@bhashaime/core';
 
 export default function LiveDemo() {
-  const [selectedLanguage, setSelectedLanguage] =
+  const [layout, setLayout] =
     useState<SupportedLanguage>('gujarati');
   const [activeTab, setActiveTab] = useState<
-    'input' | 'textarea' | 'hook' | 'direct'
-  >('input');
+    'typing' | 'input' | 'textarea' | 'hook' | 'direct'
+  >('typing');
+  const [english, setEnglish] = useState(false);
+  const [shortcut, setShortcut] = useState<Shortcut>('F9');
+  const field = useRef<HTMLTextAreaElement>(null);
+  const selectedLanguage = english ? 'english' : layout;
+  useEffect(() => {
+    const saved = localStorage.getItem('bhashaShortcut') as Shortcut;
+    if (shortcuts.includes(saved)) setShortcut(saved);
+  }, []);
+  useEffect(() => {
+    if (!field.current) return;
+    const ime = new BhashaIMEInjector(field.current, selectedLanguage);
+    ime.setShortcut('Off');
+    return () => ime.destroy();
+  }, [selectedLanguage, activeTab]);
 
   // Refs for controlling demo components
   const inputDemoRef = useRef<{ setInput: (text: string) => void }>(null);
@@ -24,35 +39,39 @@ export default function LiveDemo() {
   const hookDemoRef = useRef<{ setInput: (text: string) => void }>(null);
   const directDemoRef = useRef<{ setInput: (text: string) => void }>(null);
 
-  const languages = [
-    { code: 'gujarati' as const, name: 'Gujarati', nativeName: 'ગુજરાતી' },
-    { code: 'hindi' as const, name: 'Hindi', nativeName: 'हिन्दी' },
-  ];
-
   return (
-    <div className="max-w-4xl mx-auto">
-      {/* Language Selector */}
-      <div className="flex justify-center mb-8">
-        <div className="inline-flex bg-gray-100 rounded-lg p-1">
-          {languages.map((lang) => (
-            <button
-              key={lang.code}
-              onClick={() => setSelectedLanguage(lang.code)}
-              className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                selectedLanguage === lang.code
-                  ? 'bg-white text-gray-900 shadow-sm'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
-            >
-              {lang.name} ({lang.nativeName})
-            </button>
-          ))}
-        </div>
+    <div className="max-w-4xl mx-auto" onKeyDownCapture={event => {
+      if (!matchesShortcut(event.nativeEvent, shortcut)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (!event.repeat) setEnglish(value => !value);
+    }}>
+      <div className="flex flex-wrap justify-center items-center gap-3 mb-6">
+        <select className="border rounded-lg p-2" aria-label="Typing language" value={layout}
+          onChange={e => { setLayout(e.target.value as SupportedLanguage); setEnglish(false); }}>
+          {Object.values(LANGUAGES).filter(lang => lang.code !== 'english').map(lang =>
+            <option key={lang.code} value={lang.code}>{lang.name} · {lang.nativeName}</option>)}
+        </select>
+        <button className="bg-gray-900 text-white rounded-lg px-4 py-2"
+          onClick={() => setEnglish(value => !value)}>
+          Switch to {english ? LANGUAGES[layout].name : 'English'}
+        </button>
+        <label>Shortcut <select className="border rounded-lg p-2" value={shortcut}
+          onChange={e => {
+            setShortcut(e.target.value as Shortcut);
+            localStorage.setItem('bhashaShortcut', e.target.value);
+          }}>
+          {shortcuts.map(key => <option key={key}>{key}</option>)}
+        </select></label>
       </div>
 
       {/* Tab Selector */}
       <div className="flex justify-center mb-8">
-        <div className="inline-flex bg-gray-100 rounded-lg p-1">
+        <div className="inline-flex flex-wrap bg-gray-100 rounded-lg p-1">
+          <button onClick={() => setActiveTab('typing')}
+            className={`px-4 py-2 rounded-md text-sm font-medium ${activeTab === 'typing' ? 'bg-white shadow-sm' : 'text-gray-600'}`}>
+            Writing Pad
+          </button>
           <button
             onClick={() => setActiveTab('input')}
             className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
@@ -98,30 +117,33 @@ export default function LiveDemo() {
 
       {/* Demo Container */}
       <div className="demo-container">
+        {activeTab === 'typing' && (
+          <label className="block text-sm font-medium">
+            Typing in {LANGUAGES[selectedLanguage].name}
+            <textarea ref={field} className="mt-3 block w-full rounded-lg border p-4 text-xl"
+              rows={5} placeholder="Type namaste here" />
+          </label>
+        )}
         {activeTab === 'input' && (
           <InputDemo
-            key={selectedLanguage}
             language={selectedLanguage}
             ref={inputDemoRef}
           />
         )}
         {activeTab === 'textarea' && (
           <TextareaDemo
-            key={selectedLanguage}
             language={selectedLanguage}
             ref={textareaDemoRef}
           />
         )}
         {activeTab === 'hook' && (
           <HookDemo
-            key={selectedLanguage}
             language={selectedLanguage}
             ref={hookDemoRef}
           />
         )}
         {activeTab === 'direct' && (
           <DirectInputDemo
-            key={selectedLanguage}
             language={selectedLanguage}
             ref={directDemoRef}
           />
@@ -132,56 +154,22 @@ export default function LiveDemo() {
       <div className="mt-6 text-center">
         <p className="text-sm text-gray-600 mb-3">Try typing these examples:</p>
         <div className="flex flex-wrap justify-center gap-2">
-          {selectedLanguage === 'gujarati' ? (
-            <>
-              <button
-                className="px-3 py-1 bg-gray-100 text-gray-700 rounded text-sm hover:bg-gray-200 transition-colors"
-                onClick={() => copyToDemo('namaste, kem chho?')}
-              >
-                namaste, kem chho?
-              </button>
-              <button
-                className="px-3 py-1 bg-gray-100 text-gray-700 rounded text-sm hover:bg-gray-200 transition-colors"
-                onClick={() => copyToDemo('gujaraatano prem')}
-              >
-                gujaratano prem
-              </button>
-              <button
-                className="px-3 py-1 bg-gray-100 text-gray-700 rounded text-sm hover:bg-gray-200 transition-colors"
-                onClick={() => copyToDemo('bhaaShaa badalavaa maaTe')}
-              >
-                bhaaShaa badalavaa maaTe
-              </button>
-            </>
-          ) : (
-            <>
-              <button
-                className="px-3 py-1 bg-gray-100 text-gray-700 rounded text-sm hover:bg-gray-200 transition-colors"
-                onClick={() => copyToDemo('namaste, kaise hai aap?')}
-              >
-                namaste, kaise hai aap?
-              </button>
-              <button
-                className="px-3 py-1 bg-gray-100 text-gray-700 rounded text-sm hover:bg-gray-200 transition-colors"
-                onClick={() => copyToDemo('bhaarat mahaan')}
-              >
-                bhaarat mahaan
-              </button>
-              <button
-                className="px-3 py-1 bg-gray-100 text-gray-700 rounded text-sm hover:bg-gray-200 transition-colors"
-                onClick={() => copyToDemo('hindI bhaaShaa')}
-              >
-                hindI bhaSha
-              </button>
-            </>
-          )}
+          {(layout === 'gujarati' ? ['namaste, kem chho?', 'gujaraatano prem', 'bhaaShaa'] :
+            ['namaste', 'bhaarat', 'vidyaa']).map(text =>
+            <button key={text} className="px-3 py-1 bg-gray-100 text-gray-700 rounded text-sm hover:bg-gray-200"
+              onClick={() => copyToDemo(text)}>{text}</button>)}
         </div>
       </div>
     </div>
   );
 
   function copyToDemo(text: string) {
-    if (activeTab === 'input' && inputDemoRef.current) {
+    if (field.current) {
+      const engine = new BhaSha();
+      engine.setLanguage(selectedLanguage);
+      field.current.value = engine.transliterateText(text);
+      field.current.focus();
+    } else if (activeTab === 'input' && inputDemoRef.current) {
       inputDemoRef.current.setInput(text);
     } else if (activeTab === 'textarea' && textareaDemoRef.current) {
       textareaDemoRef.current.setInput(text);

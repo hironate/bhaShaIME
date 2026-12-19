@@ -31,8 +31,8 @@ This project adheres to a code of conduct that ensures a welcoming environment f
 
 Before you begin, ensure you have:
 
-- Node.js 16+ installed
-- npm or yarn package manager
+- Node.js 20+ installed
+- npm, zip, Bash and a C++17 compiler
 - Git for version control
 - A GitHub account
 
@@ -57,46 +57,26 @@ git remote add upstream https://github.com/hironate/bhaShaIME.git
 ### Install Dependencies
 
 ```bash
-npm install
+npm ci
 ```
 
 ### Available Scripts
 
-```bash
-# Run tests
-npm test
+Run commands from the repository root. See the [workspace guide](README.md) for all build targets.
 
-# Run tests with coverage
-npm run test:coverage
-
-# Build the library
-npm run build
-
-# Start development with watch mode
-npm run dev
-
-# Lint the code
-npm run lint
-
-# Format code
-npm run format
-```
+- `npm run dev` starts the website with the local library.
+- `npm run dev:core` watches the TypeScript package.
+- `npm test` runs the library and desktop tests.
+- `npm run build` builds the website and packages the extension.
+- `npm run build:mac` builds the native apps on macOS.
+- `npm run typecheck` and `npm run lint` check the library.
 
 ### Project Structure
 
-```
-bhaShaIME/
-├── src/                    # Source code
-│   ├── engines/           # Language engines
-│   ├── types.ts           # TypeScript types
-│   ├── bhasha-engine.ts   # Core transliteration engine
-│   ├── useBhaShaIME.ts    # React hook
-│   └── index.ts           # Main exports
-├── __tests__/             # Test files
-├── examples/              # Example implementations
-├── website/               # Documentation website
-└── dist/                  # Built files
-```
+- `website/` contains the Next.js site.
+- `desktop-app/` contains native clients, tests and the C++ engine.
+- `chrome-extension/` contains the Chrome extension.
+- `npm/` contains the TypeScript library and its tests.
 
 ## Making Changes
 
@@ -151,7 +131,7 @@ npm run test:coverage
 
 ### Writing Tests
 
-- Add tests for new features in the `__tests__/` directory
+- Add tests for new features in the `npm/__tests__/` directory
 - Follow existing test patterns and naming conventions
 - Ensure good test coverage for new code
 - Test both success and error cases
@@ -359,7 +339,7 @@ Any other context, screenshots, or examples.
 
 If you want to add support for a new Indian language:
 
-1. Create a new engine in `src/engines/`
+1. Create a new engine in `npm/src/native/engines/`
 2. Add transliteration rules following existing patterns
 3. Add comprehensive tests
 4. Update type definitions
