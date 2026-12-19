@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { keyboardPath, layouts, platformCodes, siteURL } from '@/content/keyboards';
 import { posts } from '@/content/posts';
+import { typingGuidePath, typingGuideSlugs } from '@/content/typing-guides';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/docs/use-bhasha-ime',
     '/docs/use-direct-input-transliteration',
     '/keyboards',
+    ...typingGuideSlugs.map(typingGuidePath),
     ...platformCodes.flatMap(os => layouts.map(layout => keyboardPath(os, layout.code))),
     '/blog',
     ...posts.map(post => `/blog/${post.slug}`),

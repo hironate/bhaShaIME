@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Github, ExternalLink, Heart } from 'lucide-react';
+import { typingGuidePath, typingGuideSlugs, typingGuides } from '@/content/typing-guides';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -62,26 +63,20 @@ export default function Footer() {
               Languages & Keyboards
             </h3>
             <ul className="space-y-3">
+              {typingGuideSlugs.map(guide => (
+                <li key={guide}>
+                  <Link
+                    href={typingGuidePath(guide)}
+                    className="text-sm text-gray-600 hover:text-gray-900 hover:underline"
+                  >
+                    {typingGuides[guide].title}
+                  </Link>
+                </li>
+              ))}
               <li>
-                <span className="text-sm text-gray-600">
-                  English to Gujarati
-                </span>
-              </li>
-              <li>
-                <span className="text-sm text-gray-600">English to Hindi</span>
-              </li>
-              <li>
-                <span className="text-sm text-gray-600">Shruti Keyboard</span>
-              </li>
-              <li>
-                <span className="text-sm text-gray-600">
-                  Devanagari Keyboard
-                </span>
-              </li>
-              <li>
-                <span className="text-sm text-gray-600">
+                <Link href="/keyboards" className="text-sm text-gray-600 hover:text-gray-900 hover:underline">
                   Indian Language IME
-                </span>
+                </Link>
               </li>
             </ul>
           </div>
@@ -149,19 +144,6 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
-        </div>
-
-        {/* SEO Keywords */}
-        <div className="mt-8 pt-6 border-t border-gray-100">
-          <div className="text-center">
-            <p className="text-xs text-gray-500 max-w-4xl mx-auto leading-relaxed">
-              BhaSha IME supports English to Gujarati transliteration, English
-              to Hindi typing, Devanagari script keyboard, Shruti keyboard
-              layout, Indian language input method, online transliteration tool,
-              phonetic typing, Unicode conversion, and regional language support
-              for web applications and React components.
-            </p>
           </div>
         </div>
 
